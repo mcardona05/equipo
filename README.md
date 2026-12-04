@@ -29,7 +29,7 @@ PATH="/opt/homebrew/opt/node@22/bin:$PATH" npm install -g @openrig/cli
 PATH="/opt/homebrew/opt/node@22/bin:$PATH" rig setup --providers claude,codex
 
 # 4. Clona este repo y valida el equipo
-git clone <esta-url> ~/Downloads/equipo-rig
+git clone https://github.com/mcardona05/equipo.git ~/Downloads/equipo-rig
 cd ~/Downloads/equipo-rig
 PATH="/opt/homebrew/opt/node@22/bin:$PATH" rig spec validate ./rig.yaml
 
