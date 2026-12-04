@@ -1,8 +1,28 @@
 # equipo
 
-El equipo de Miguel: un jefe (Claude) y cuatro obreros (mezclando Claude y Codex a propósito,
-para que uno revise/pruebe el trabajo del otro con un modelo distinto). Corre sobre
+Un jefe (orquestador) y cuatro obreros de IA, usando lo que TÚ ya tengas instalado
+(Claude Code, Codex, o ambos — nunca la cuenta de otra persona). Corre sobre
 [OpenRig](https://github.com/mvschwarz/openrig) + [Herdr](https://herdr.dev).
+
+## La forma más fácil de instalarlo
+
+Pégale este link de repo a tu Claude Code o Codex y dile "instala esto":
+`https://github.com/mcardona05/equipo` — el agente lee este README y lo arma por ti,
+detectando qué tienes instalado. Usa **tu propia cuenta**, nunca la de Miguel: nada
+de este repo se conecta a credenciales de nadie más, cada quien corre con su propio
+login de Claude/Codex/Discord.
+
+## O a mano: revisa qué tienes y arma tu equipo
+
+```sh
+./setup.sh /ruta/a/tu/proyecto
+```
+
+Esto detecta si tienes Claude Code, Codex, o Gemini, y arma un `rig.yaml` a tu medida
+(si tienes los dos, mezcla modelos para que uno revise al otro; si solo tienes uno,
+todos los asientos van ahí).
+
+## Ejemplo (como lo tiene armado Miguel hoy)
 
 | Asiento | Modelo | Para qué |
 |---|---|---|
@@ -64,6 +84,10 @@ panel corre:
 ```sh
 claude --channels plugin:discord@claude-plugins-official
 ```
+
+Cada quien usa **su propio** bot de Discord, no el de Miguel — configúralo con el skill
+`discord:configure` de Claude Code (pégale tu token de bot ahí) antes de correr el
+comando de arriba.
 
 ## Parar / retomar
 
