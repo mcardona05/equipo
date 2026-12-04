@@ -1,0 +1,29 @@
+name: equipo-ops
+version: "1.0"
+description: Obrero de Codex - deploy, CI, Docker, nube, variables de entorno, auditoria de seguridad/costo
+
+defaults:
+  runtime: codex
+
+profiles:
+  default:
+    uses:
+      skills: []
+      guidance: [role]
+      subagents: []
+      plugins: []
+      runtime_resources: []
+
+resources:
+  guidance:
+    - id: role
+      path: role.md
+      target: AGENTS.md
+      merge: managed_block
+
+startup:
+  files:
+    - path: role.md
+      delivery_hint: send_text
+      required: true
+  actions: []

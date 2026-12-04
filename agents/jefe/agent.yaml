@@ -1,0 +1,29 @@
+name: equipo-jefe
+version: "1.0"
+description: Orquesta el equipo de Miguel, reparte trabajo a los obreros, revisa antes de avisarle
+
+defaults:
+  runtime: claude-code
+
+profiles:
+  default:
+    uses:
+      skills: []
+      guidance: [role]
+      subagents: []
+      plugins: []
+      runtime_resources: []
+
+resources:
+  guidance:
+    - id: role
+      path: role.md
+      target: CLAUDE.md
+      merge: managed_block
+
+startup:
+  files:
+    - path: role.md
+      delivery_hint: send_text
+      required: true
+  actions: []

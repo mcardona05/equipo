@@ -1,0 +1,61 @@
+version: "0.2"
+name: equipo
+summary: >
+  El equipo de Miguel: un jefe (orquestador, Claude) y cuatro obreros, con
+  modelos mezclados a propósito (como el equipo de Luis) para que un
+  obrero pueda revisar/probar el trabajo de otro con ojos distintos.
+  El trabajo llega por Discord o directo al jefe; el jefe reparte a los
+  obreros y revisa antes de avisarle a Miguel.
+
+pods:
+  - id: lead
+    label: Jefe
+    members:
+      - id: jefe
+        agent_ref: "local:agents/jefe"
+        runtime: claude-code
+        profile: default
+        model: sonnet
+        cwd: /Users/miguel/obsidian
+
+  - id: build
+    label: Obreros
+    members:
+      - id: worker
+        agent_ref: "local:agents/worker"
+        runtime: codex
+        profile: default
+        cwd: /Users/miguel/obsidian
+      - id: tester
+        agent_ref: "local:agents/tester"
+        runtime: claude-code   # Claude en vez de Codex a propósito: prueba el código
+        model: sonnet          # del worker (Codex) con un modelo distinto, como el
+        profile: default       # "grunt" de Luis (tests/refactors en Claude Sonnet)
+        cwd: /Users/miguel/obsidian
+      - id: reviewer
+        agent_ref: "local:agents/reviewer"
+        runtime: codex
+        profile: default
+        cwd: /Users/miguel/obsidian
+      - id: ops
+        agent_ref: "local:agents/ops"
+        runtime: codex
+        profile: default
+        cwd: /Users/miguel/obsidian
+
+edges:
+  - kind: delegates_to
+    from: lead.jefe
+    to: build.worker
+  - kind: delegates_to
+    from: lead.jefe
+    to: build.tester
+  - kind: delegates_to
+    from: lead.jefe
+    to: build.reviewer
+  - kind: delegates_to
+    from: lead.jefe
+    to: build.ops
+  - kind: escalates_to
+    from: build.reviewer
+    to: lead.jefe
