@@ -1,6 +1,6 @@
 name: equipo-ops
 version: "1.0"
-description: Obrero de Codex - deploy, CI, Docker, nube, variables de entorno, auditoria de seguridad/costo
+description: Obrero - deploy, CI, Docker, nube, variables de entorno, auditoria de seguridad/costo
 
 defaults:
   runtime: codex

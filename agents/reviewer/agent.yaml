@@ -1,6 +1,6 @@
 name: equipo-reviewer
 version: "1.0"
-description: Obrero de Codex - revisa cada PR antes de mergear
+description: Obrero - revisa cada PR antes de mergear
 
 defaults:
   runtime: codex

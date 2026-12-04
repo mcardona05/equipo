@@ -1,6 +1,6 @@
 name: equipo-worker
 version: "1.0"
-description: Obrero de Codex - features, refactors, bugs de rutina
+description: Obrero - features, refactors, bugs de rutina
 
 defaults:
   runtime: codex

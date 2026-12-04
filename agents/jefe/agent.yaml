@@ -1,6 +1,6 @@
 name: equipo-jefe
 version: "1.0"
-description: Orquesta el equipo de Miguel, reparte trabajo a los obreros, revisa antes de avisarle
+description: Orquesta el equipo: reparte trabajo a los obreros y revisa antes de avisarle al dueño
 
 defaults:
   runtime: claude-code

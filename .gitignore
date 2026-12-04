@@ -1,0 +1,9 @@
+# Generados por setup.sh / OpenRig para cada persona (no se suben)
+rig.yaml
+agents/*/role.md
+CLAUDE.md
+AGENTS.md
+.claude/settings.local.json
+.openrig/
+briefs/
+*.bak

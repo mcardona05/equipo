@@ -1,6 +1,6 @@
 name: equipo-tester
 version: "1.0"
-description: Obrero de Codex - escribe y corre tests, reproduce bugs
+description: Obrero - escribe y corre tests, reproduce bugs
 
 defaults:
   runtime: codex
