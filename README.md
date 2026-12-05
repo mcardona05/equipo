@@ -121,5 +121,6 @@ Sigue estos pasos en orden y reporta cada uno en una línea:
 - `agents/<asiento>/agent.yaml`: la definición de cada asiento para OpenRig.
 - `bin/optimizador.py`: el optimizador silencioso.
 - `bin/transcribir.sh`: notas de voz a texto.
-- `bin/arreglar-tamano.sh`: limpia los paneles de Herdr.
+- `bin/arreglar-tamano.sh`: limpia los paneles de Herdr a mano.
+- `bin/sanar-panel.sh`: lo llama tmux solo; cierra al instante el aviso `returned 1` (el optimizador mantiene el hook puesto).
 - `rig.yaml` y `agents/*/role.md` se **generan** con `setup.sh`; cada quien tiene los suyos y no se suben.

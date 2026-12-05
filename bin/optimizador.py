@@ -101,11 +101,24 @@ def compact(seat):
     return "codex /compact enviado"
 
 
+def ensure_heal_hook():
+    """Mantiene puesto el hook global de tmux que cierra solo el aviso "returned 1" (sanar-panel.sh)."""
+    script = os.path.join(DIR, "sanar-panel.sh")
+    if not os.path.exists(script):
+        return
+    have = run(TMUX + ["show-hooks", "-g", "pane-mode-changed"]).stdout
+    if "sanar-panel.sh" not in have:
+        run(TMUX + ["set-hook", "-g", "pane-mode-changed[77]",
+                    f"run-shell -b '{script} #{{pane_id}} #{{session_name}} #{{pane_mode}}'"])
+        log("hook sanar-panel puesto de nuevo en tmux")
+
+
 def main():
     try:
         state = json.load(open(STATE))
     except Exception:
         state = {}
+    ensure_heal_hook()
     r = run(["rig", "ps", "--nodes", "--rig", RIG, "--json"])
     try:
         seats = json.loads(r.stdout)

@@ -105,7 +105,7 @@ if [ $HAS_CODEX -eq 1 ]; then
   grep -q '^model_auto_compact_token_limit' "$C" || { printf 'model_auto_compact_token_limit = 200000\n%s' "$(cat "$C")" > "$C"; }
   ok "Codex se compacta solo a 200k tokens"
 fi
-O=~/.openrig/optimizador; mkdir -p "$O"; cp "$HERE/bin/optimizador.py" "$O/"
+O=~/.openrig/optimizador; mkdir -p "$O"; cp "$HERE/bin/optimizador.py" "$HERE/bin/sanar-panel.sh" "$O/"; chmod +x "$O/sanar-panel.sh"
 P=~/Library/LaunchAgents/com.equipo.optimizador.plist
 sed "s|__HOME__|$HOME|g" "$HERE/plantillas/com.equipo.optimizador.plist" > "$P"
 launchctl bootout "gui/$(id -u)/com.equipo.optimizador" 2>/dev/null || true
