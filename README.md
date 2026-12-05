@@ -7,8 +7,10 @@ Tu propio equipo de IA: **un jefe** (con el nombre que tú quieras) que te atien
 | `lead.jefe` | Claude Sonnet | te habla por Discord, reparte trabajo, revisa antes de avisarte |
 | `build.worker` | Codex | features, refactors, bugs de rutina |
 | `build.tester` | Claude Sonnet | escribe y corre tests contra lo que hizo el worker (otro modelo = otros ojos) |
-| `build.reviewer` | Codex | revisa cada PR antes de mergear |
-| `build.ops` | Codex | deploy, CI, nube, variables de entorno |
+| `build.reviewer` | Claude Sonnet | revisa los PRs que escribe Codex |
+| `build.ops` | Codex | deploy, CI, nube; revisa los PRs que escriba un Claude |
+
+**Quien revisa nunca es de la misma familia de modelo que quien escribió**: cada modelo se salta en revisión los bugs que él mismo suele cometer ([estudio de Greptile sobre 1.000 PRs](https://www.greptile.com/blog/model-inversion)). Por eso Codex escribe y Claude revisa, y lo poco que escriba un Claude lo revisa ops (Codex).
 
 Si solo tienes uno de los dos (Claude o Codex), todos los asientos van ahí.
 

@@ -3,7 +3,7 @@ version: "1.0"
 description: Obrero - revisa cada PR antes de mergear
 
 defaults:
-  runtime: codex
+  runtime: claude-code
 
 profiles:
   default:

@@ -54,7 +54,8 @@ rig setup --providers "$PROV" >/dev/null 2>&1 || rig setup --providers "$PROV"
 ok "rig $(rig --version)"
 
 paso "4/7 Armando el equipo"
-# Jefe en Claude si lo tienes. Si tienes los dos, se mezclan: el tester usa otro modelo que el worker.
+# Jefe en Claude si lo tienes. Si tienes los dos, se mezclan: tester y reviewer usan otra familia de modelo
+# que el worker (Codex escribe, Claude prueba y revisa; ops en Codex revisa lo que escriba un Claude).
 if [ $HAS_CLAUDE -eq 1 ]; then JR=claude-code; else JR=codex; fi
 if [ $HAS_CLAUDE -eq 1 ] && [ $HAS_CODEX -eq 1 ]; then WR=codex; TR=claude-code
 elif [ $HAS_CODEX -eq 1 ]; then WR=codex; TR=codex; else WR=claude-code; TR=claude-code; fi
@@ -89,7 +90,7 @@ member(){ # id runtime
   echo '  - id: build'
   echo '    label: Obreros'
   echo '    members:'
-  member worker "$WR"; member tester "$TR"; member reviewer "$WR"; member ops "$WR"
+  member worker "$WR"; member tester "$TR"; member reviewer "$TR"; member ops "$WR"   # reviewer de otra familia que el worker (model inversion)
   echo 'edges:'
   for s in worker tester reviewer ops; do printf '  - kind: delegates_to\n    from: lead.jefe\n    to: build.%s\n' $s; done
   printf '  - kind: escalates_to\n    from: build.reviewer\n    to: lead.jefe\n'
@@ -99,7 +100,7 @@ for f in "$HERE"/plantillas/roles/*.md; do
   sed -e "s|{{JEFE}}|$JEFE|g" -e "s|{{DUENO}}|$DUENO|g" -e "s|{{DIR}}|$HERE|g" "$f" > "$HERE/agents/$a/role.md"
 done
 chmod +x "$HERE"/bin/*
-rig spec validate "$HERE/rig.yaml" >/dev/null && ok "rig.yaml válido — jefe: $JR · worker/reviewer/ops: $WR · tester: $TR"
+rig spec validate "$HERE/rig.yaml" >/dev/null && ok "rig.yaml válido — jefe: $JR · worker/ops: $WR · tester/reviewer: $TR"
 
 paso "5/7 Ahorro de tokens (silencioso)"
 rig config set policies.claude_compaction.enabled true >/dev/null
