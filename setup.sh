@@ -80,6 +80,11 @@ member(){ # id runtime
   echo '    label: Jefe'
   echo '    members:'
   member jefe "$JR"
+  if [ "$JR" = claude-code ]; then   # el jefe reparte, no programa: sin subagentes, npm, commits ni PRs
+    echo '        claude_permissions:'
+    echo '          deny:'
+    python3 -c 'import json,sys;[print("            - \"%s\"" % r) for r in json.load(open(sys.argv[1]))["deny"]]' "$HERE/plantillas/jefe-permisos.json"
+  fi
   [ $DISCORD -eq 1 ] && printf '        plugin_channels:\n          - "plugin:discord@claude-plugins-official"\n'
   echo '  - id: build'
   echo '    label: Obreros'

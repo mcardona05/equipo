@@ -1,0 +1,11 @@
+{
+  "allow": [],
+  "deny": [
+    "Agent",
+    "Edit",
+    "NotebookEdit",
+    "Bash(npm *)", "Bash(npx *)", "Bash(pnpm *)", "Bash(yarn *)", "Bash(bun *)", "Bash(jest *)",
+    "Bash(git commit*)", "Bash(git push*)", "Bash(git merge*)", "Bash(git rebase*)",
+    "Bash(gh pr create*)", "Bash(gh pr merge*)"
+  ]
+}
